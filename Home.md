@@ -11,11 +11,11 @@ maven {
 modImplementation "net.darktree:JMXL:1.1"
 include "net.darktree:JMXL:1.1"
 ```
-Or by dropping the JMXL jar into `./run/mods` directory
+Or by dropping the JMXL jar into `./run/mods` directory.  
+> **To mark a model as using JMXL features add `"jmxl": true` to the root tag.**
 
-### Using JMXL
-To mark a model as using JMXL features add `"jmxl": true` to the root tag,
-then in every model element you can add a `"jmxl_layer": ...` tag to set the render layer of that element
+### Render layer property
+In every model element you can add a `"jmxl_layer": ...` tag to set the render layer of that element
 
 The permitted values are:  
 
@@ -27,7 +27,7 @@ The permitted values are:
 | "TRANSLUCENT"   | Pixels are blended with the background according to alpha color values         |
 | "CUTOUT_MIPPED" | Same as CUTOUT, but mipmaps are enabled                                        |
 
-Example model:
+Example:
 ```json
 {
     "textures": {
@@ -40,6 +40,39 @@ Example model:
             "from": [4, 0, 4],
             "to": [12, 1, 12],
             "jmxl_layer": "TRANSLUCENT",
+            "faces": {
+                "north": {"uv": [0, 15, 8, 16], "texture": "#2"},
+                "east": {"uv": [0, 12, 8, 13], "texture": "#2"},
+                "south": {"uv": [0, 14, 8, 15], "texture": "#2"},
+                "west": {"uv": [0, 13, 8, 14], "texture": "#2"},
+                "up": {"uv": [8, 8, 16, 16], "texture": "#2"},
+                "down": {"uv": [8, 8, 16, 16], "texture": "#2"}
+            }
+        }
+    ]
+}
+```
+
+### Other features
+- Per-element emissiveness (`jmxl_emissive: true/false`) 
+- Per-element diffuse lighting (`jmxl_diffuse: true/false`)
+- Per-element ambient occlusion (`jmxl_ambient_occlusion: true/false`)
+
+Example:
+```json
+{
+    "textures": {
+        "2": "led:block/base",
+        "particle": "led:block/particle"
+    },
+    "jmxl": true,
+    "elements": [
+        {
+            "from": [4, 0, 4],
+            "to": [12, 1, 12],
+            "jmxl_emissive": true,
+            "jmxl_diffuse": false,
+            "jmxl_ambient_occlusion": false,
             "faces": {
                 "north": {"uv": [0, 15, 8, 16], "texture": "#2"},
                 "east": {"uv": [0, 12, 8, 13], "texture": "#2"},
